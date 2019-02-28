@@ -14,20 +14,20 @@ dashicons-admin-post
 
 ```php
 CPT::create( 'Book' ) 
-    ->setArgs('dashicons-book-alt')
-    ->setRewrite( 'book' )
+    ->set_args('dashicons-book-alt')
+    ->set_rewrite( 'book' )
     ->register();
 ```
 
 ## Defining a CPT with some more overrides
-`setArgs` has an optional second argument that will allow you to override certain key-value pairs in the argument 
+`set_args` has an optional second argument that will allow you to override certain key-value pairs in the argument 
  associative array
 
 ```php
 CPT::create( 'Recipe' )
-    ->setArgs( 'dashicons-admin-appearance', array(
+    ->set_args( 'dashicons-admin-appearance', array(
         'supports'  => array( 'title', 'excerpt' ),
      ))
-    ->setRewrite( 'recipe' )
+    ->set_rewrite( 'recipe' )
     ->register();
 ```
