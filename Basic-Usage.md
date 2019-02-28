@@ -31,3 +31,6 @@ CPT::create( 'Recipe' )
     ->set_rewrite( 'recipe' )
     ->register();
 ```
+
+# Where To Place Your Definitions In Your Codebase
+__TODO__
