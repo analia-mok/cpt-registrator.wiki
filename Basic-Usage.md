@@ -1,8 +1,12 @@
-A plugin directed towards the more programmatic Wordpress developer. The main goal for CPT Registrator is to eliminate the repeated code found when defining many custom post types; this will also result in much less code in general.
+A plugin directed towards the more programmatic WordPress developer. The main goal for CPT Registrator is to eliminate the repeated code found when defining many custom post types; this will also result in much less code in general.
 
 Before moving forward, this documentation will not explain the principles of Object-Oriented PHP. This documentation will also skip the basics of custom WordPress development unless required to explain the purpose of a feature in Registrator.
 
-__Heavily In Progress__
+# Table of Contents
+* [Defining A Custom Post Type](#Defining-a-Simple-CPT)
+* [Overriding Default Arguments](#Overriding-Preset-Arguments)
+* [Example Configuration Files](#Where-To-Place-Your-Definitions-In-Your-Codebase)
+* [Helpers](#Helper-Classes-And-Methods)
 
 # Examples
 
@@ -11,14 +15,16 @@ __Heavily In Progress__
 ```php
 CPT::create( 'Book' ) 
     ->set_args('dashicons-book-alt')
-    ->set_rewrite( 'book' )
+    ->set_rewrite( array(
+        'slug'  => 'book',
+    ))
     ->register();
 ```
 
 1. Supply a post type name. Will be used to generate the dashboard labels.
 2. Next, generate all required arguments for registering a CPT. You can optionally supply a dashicon class. Default: 
 dashicons-admin-post
-3. Optional method call. Here you can override Wordpress's default slug definition
+3. Optional method call. Here you can override Wordpress's default rewrite rules.
 4. Finally, register the post type with WordPress. Internally, this will call `register_post_type`
 
 ## Overriding Preset Arguments
@@ -30,7 +36,9 @@ CPT::create( 'Recipe' )
     ->set_args( 'dashicons-admin-appearance', array(
         'supports'  => array( 'title', 'excerpt' ),
      ))
-    ->set_rewrite( 'recipe' )
+    ->set_rewrite( array(
+        'slug'   => 'recipe',
+    ))
     ->register();
 ```
 
@@ -57,17 +65,14 @@ Inside this `custom_post_types.php` could be something like:
 ```php
 <?php
 use \CPT_Registrator\Base\CPT;
-use \CPT_Registrator\Helpers\Dashicons;
 
 function register_custom_post_types(){
     // Simple Book CPT.
     CPT::create( 'Book' )
-        ->setArgs('dashicons-book-alt')
-        ->setRewrite( 'book' )
-        ->register();
-
-    CPT::create( 'White Paper' )
-        ->setArgs(Dashicons::$admin_page)
+        ->set_args('dashicons-book-alt')
+        ->set_rewrite( array(
+            'slug'  => 'book',
+        ))
         ->register();
 }
 
@@ -95,13 +100,34 @@ This then allows you to create a `custom_post_types.php` file like:
 <?php
 
 use \CPT_Registrator\Base\CPT;
-use \CPT_Registrator\Helpers\Dashicons;
 
-CPT::create( 'Call To Action' )
+CPT::create( 'Book' )
     ->set_args('dashicons-book-alt')
-    ->set_rewrite( 'book' )
+    ->set_rewrite( array(
+        'slug'  => 'book',
+    ))
     ->register();
 ```
 
-As of v0.1, you can - in good conscience - use these methods to register your custom post types.
-Happy Hacking and look forward to more goodness!
+# Helper Classes And Methods
+
+CPT Registrator comes with a dashicon helper class: mainly for those developing with an IDE that includes autocompletion. Nonetheless, you are free to use the helper class where you see fit. The class currently contains all dashicons documented as of the release of WordPress 5.0. [https://developer.wordpress.org/resource/dashicons/](https://developer.wordpress.org/resource/dashicons/)
+
+```php
+use \CPT_Registrator\Helpers\Dashicons;
+
+CPT::create( 'Book' )
+        ->set_args(Dashicons::$book)
+        ->register();
+```
+
+## Make Your CPT and Taxonomies RESTful
+
+Even though you can set the appropriate rest arguments from the `set_args` method, you can also more semantically define your post type's restfullness with `make_restful`.
+
+```php
+CPT::create( 'Book' )
+    ->set_args(Dashicons::$book)
+    ->make_restful() // Optionally include a custom rest_base or rest_controller_class string arguments.
+    ->register();
+```
