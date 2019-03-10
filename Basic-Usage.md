@@ -117,8 +117,8 @@ CPT Registrator comes with a dashicon helper class: mainly for those developing 
 use \CPT_Registrator\Helpers\Dashicons;
 
 CPT::create( 'Book' )
-        ->set_args(Dashicons::$book)
-        ->register();
+    ->set_args(Dashicons::$book)
+    ->register();
 ```
 
 ## Make Your CPT and Taxonomies RESTful
