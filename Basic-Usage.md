@@ -89,7 +89,14 @@ If you're a little indent OCD, you can instead use the following in your `functi
 
 ```php
 function require_cpt_config(){
-    require_once ('inc/custom_post_types.php');
+    // Make sure CPT_Registrator is activated.
+    if( ! is_plugin_active( 'cpt-registrator/cpt-registrator.php' ) ){
+        // Need to activate.
+	return false;
+    } else {
+        // Load CTA Custom Post Types.
+        require_once ( 'inc/custom_post_types.php' );
+    }
 }
 add_action( 'init', 'require_cpt_config', 10 );
 ```
