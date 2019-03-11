@@ -66,14 +66,16 @@ Inside this `custom_post_types.php` could be something like:
 <?php
 use \CPT_Registrator\Base\CPT;
 
-function register_custom_post_types(){
-    // Simple Book CPT.
-    CPT::create( 'Book' )
-        ->set_args('dashicons-book-alt')
-        ->set_rewrite( array(
-            'slug'  => 'book',
-        ))
-        ->register();
+if ( class_exists( '\CPT_Registrator\Base\CPT' ) ) {
+    function register_custom_post_types(){
+        // Simple Book CPT.
+        CPT::create( 'Book' )
+            ->set_args('dashicons-book-alt')
+            ->set_rewrite( array(
+                'slug'  => 'book',
+            ))
+            ->register();
+    }
 }
 
 add_action( 'init', 'register_custom_post_types', 10 );
@@ -115,6 +117,8 @@ CPT::create( 'Book' )
     ))
     ->register();
 ```
+
+__as long as the plugin has been activated__
 
 # Helper Classes And Methods
 
