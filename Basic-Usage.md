@@ -100,7 +100,7 @@ function require_cpt_config(){
         require_once ( 'inc/custom_post_types.php' );
     }
 }
-add_action( 'init', 'require_cpt_config', 10 );
+add_action( 'admin_init', 'require_cpt_config', 10 );
 ```
 
 This then allows you to create a `custom_post_types.php` file like:
